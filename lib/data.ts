@@ -126,5 +126,8 @@ export const UGC_BRANDS: UgcBrand[] = [
   { slug: "collan", name: "Collan", description: "A community networking platform and shared workspace built for developers, UI/UX designers, tech founders and more.", logo: "/images/ugc/collan.png", logoBg: "#f9f9f9", videos: [
     { src: "/videos/Collan.mp4", cover: "/images/ugc/covers/Collan.jpg", length: "1:10", links: { instagram: "", x: "", tiktok: "" } },
   ] },
+  { slug: "linq", name: "Linq", description: "A payments app that makes sending money across borders easier.", logo: "/images/ugc/linq.png", logoBg: "#cdfce6", videos: [
+    { src: "/videos/Linq.mp4", cover: "/images/ugc/covers/Linq.jpg", length: "0:37", links: { instagram: "https://www.instagram.com/reel/DgzZI7sNeEf/", x: "", tiktok: "" } },
+  ] },
 ];
 /* --------------------------------------------- */
