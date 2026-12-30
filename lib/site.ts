@@ -15,3 +15,8 @@ export const RATE_CARD_DESCRIPTION =
 
 /** Link-preview settings every page shares. A page's own openGraph replaces the layout's rather than adding to it, so pages spread this in. */
 export const OPEN_GRAPH = { type: "website", siteName: "Marvelous Rose", locale: "en_NG" } as const;
+
+/** A link's address without https:// or www. */
+export function hostname(link: string) {
+  return new URL(link).hostname.replace("www.", "");
+}

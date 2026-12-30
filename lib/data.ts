@@ -11,12 +11,15 @@ export const ME = {
   tiktok: "https://www.tiktok.com/@marvelousrose02",
   medium: "https://medium.com/@marvelousrhose",
   email: "himarvelousrose@gmail.com",
-  calendly: "https://calendly.com/marvelousrhose",
+  calendly: "https://calendly.com/marvelousrhose/30min",
 };
 
 export type Stat = { n: number; s: string; l: string };
 export type Role = { title: string; description: string };
-export type Project = { title: string; description: string; link: string; image: string; category: 'websites' | 'java' };
+/** A project's case study, at /projects/<slug>. Kept short on purpose: goal is one sentence and features a few words each. result (what changed for the client) and review (the reviewer's name in REVIEWS) are optional and only show once filled in. */
+export type CaseStudy = { location: string; builtWith?: string[]; goal: string; features: string[]; result?: string; review?: string };
+/** shortTitle is used on the home page when the full name is long. kind is the short label above the title. image is a tall 1200x2800 screenshot and phone a 780x1688 one, both in public/images/projects/. */
+export type Project = { slug: string; title: string; shortTitle?: string; kind: string; description: string; link: string; image: string; phone: string; category: 'websites' | 'java'; study: CaseStudy };
 export type VideoLinks = { instagram?: string; x?: string; tiktok?: string };
 export type UgcVideo = { src: string; cover?: string; length?: string; title?: string; links?: VideoLinks };
 export type UgcBrand = { slug: string; name: string; description: string; code?: string; codeLink?: string; logo: string; logoBg: string; videos: UgcVideo[] };
@@ -37,12 +40,109 @@ export const ROLES: Role[] = [
   { title: "UGC Creator", description: "Creating relatable short-form video content that helps brands connect with their audiences." },
 ];
 
+/* The first three show on the home page; all of them are on /projects, the very first on the wide card. */
 export const WORK: Project[] = [
-  { title: "AdaTheVA HealthTech Academy", description: "A training academy preparing people for remote healthcare careers, from medical virtual assistance to telehealth.", link: "https://adathevahealthtech.com/", image: "/images/project3.png", category: "websites" },
-  { title: "Fortomo International", description: "An online store for genuine tyres, batteries and automotive parts, with free delivery in Lagos.", link: "https://www.fortomointl.com/", image: "/images/Project1.png", category: "websites" },
-  { title: "Emry Designs", description: "An interior design studio's website for showcasing their spaces and booking consultations.", link: "https://emrydesignstudio.com/", image: "/images/project2.png", category: "websites" },
-  { title: "BrookSide Supports", description: "Concierge nursing and in-home healthcare support for individuals and families across Ottawa, Ontario.", link: "https://www.brooksidesupport.ca/", image: "/images/project4.png", category: "websites" },
-  { title: "MESKTOMO Logistics", description: "Logistics, warehousing and supply chain solutions across Nigeria and international markets.", link: "https://mesktomolog.com/", image: "/images/project 5.png", category: "websites" },
+  {
+    slug: "noebimm", title: "NOEBIMM", kind: "Bridal & fashion", category: "websites",
+    description: "Bridal and occasion wear, made to measure in London and Kent.",
+    link: "https://noebimm.com/", image: "/images/projects/noebimm.jpg", phone: "/images/projects/noebimm-phone.jpg",
+    study: {
+      location: "London & Kent, UK", builtWith: ["WordPress", "Elementor", "WooCommerce", "MailPoet"],
+      goal: "Let the gowns make the first impression, then lead brides to a consultation.",
+      features: ["Looks shown piece by piece", "Enquiries about a specific look", "Online appointments", "Ready-to-wear shop"],
+    },
+  },
+  {
+    slug: "fortomo", title: "Fortomo International", shortTitle: "Fortomo", kind: "Online store", category: "websites",
+    description: "Tyres, batteries and car parts, delivered in Lagos.",
+    link: "https://www.fortomointl.com/", image: "/images/projects/fortomo.jpg", phone: "/images/projects/fortomo-phone.jpg",
+    study: {
+      location: "Lagos, Nigeria", builtWith: ["Next.js"],
+      goal: "Get drivers to the right tyre fast, and give businesses a way to buy in bulk.",
+      features: ["Search by tyre size", "Filters for price, brand and vehicle", "Cart, wishlist and accounts", "Quotes for bulk orders"],
+    },
+  },
+  {
+    slug: "jb-studios", title: "JB Studios Production", shortTitle: "JB Studios", kind: "Photography studio", category: "websites",
+    description: "A photography studio in Northampton, UK.",
+    link: "https://jbstudiosproduction.co.uk/", image: "/images/projects/jb-studios.jpg", phone: "/images/projects/jb-studios-phone.jpg",
+    study: {
+      location: "Northampton, UK", builtWith: ["WordPress", "Elementor", "WooCommerce", "MailPoet"],
+      goal: "Let the photos do the talking, and make booking a shoot simple.",
+      features: ["Portfolio by type of shoot", "Clear package prices", "Online booking", "Shop for frames and extras"],
+    },
+  },
+  {
+    slug: "brookside", title: "BrookSide Supports", kind: "Healthcare", category: "websites",
+    description: "Private nursing at home in Ottawa, Canada.",
+    link: "https://www.brooksidesupport.ca/", image: "/images/projects/brookside.jpg", phone: "/images/projects/brookside-phone.jpg",
+    study: {
+      location: "Ottawa, Canada", builtWith: ["Next.js"],
+      goal: "Help families feel at ease and book a first conversation.",
+      features: ["Prices in the open", "Free consultation booking", "Services in plain words", "Phone, email and WhatsApp"],
+    },
+  },
+  {
+    slug: "mesktomo", title: "MESKTOMO Logistics", kind: "Logistics", category: "websites",
+    description: "Logistics and warehousing across Nigeria and beyond.",
+    link: "https://mesktomolog.com/", image: "/images/projects/mesktomo.jpg", phone: "/images/projects/mesktomo-phone.jpg",
+    study: {
+      location: "Lagos, Nigeria", builtWith: ["React"],
+      goal: "Make a wide range of services clear, and turn visitors into quote requests.",
+      features: ["Detailed quote form", "Every service explained", "Container tracking link", "Industry articles"],
+    },
+  },
+  {
+    slug: "adatheva", title: "AdaTheVA HealthTech Academy", kind: "Online academy", category: "websites",
+    description: "Training for remote healthcare careers.",
+    link: "https://adathevahealthtech.com/", image: "/images/projects/adatheva.jpg", phone: "/images/projects/adatheva-phone.jpg",
+    study: {
+      location: "Online", builtWith: ["HTML", "CSS", "JavaScript"],
+      goal: "Show career changers who's teaching, what they'll learn and how to enrol.",
+      features: ["Courses easy to compare", "Founder's story up front", "Enrol buttons on every course", "Contact form and WhatsApp"],
+      review: "Adaobi Iloduba",
+    },
+  },
+  {
+    slug: "carespaceng", title: "Carespaceng", kind: "Counselling & therapy", category: "websites",
+    description: "Counselling and therapy in Lagos and online.",
+    link: "https://carespacenig.com/", image: "/images/projects/carespaceng.jpg", phone: "/images/projects/carespaceng-phone.jpg",
+    study: {
+      location: "Lagos, Nigeria", builtWith: ["WordPress", "Elementor", "WooCommerce"],
+      goal: "Feel calm and private, and make booking a first session easy.",
+      features: ["Book and pay in one place", "A booking link for each therapy", "Meet the therapist", "Clarity calls and WhatsApp"],
+    },
+  },
+  {
+    slug: "peosa", title: "Peosa Cosmetics", kind: "Online store", category: "websites",
+    description: "Skincare from Benin City, delivered across Nigeria.",
+    link: "https://peosacosmetics.com/", image: "/images/projects/peosa.jpg", phone: "/images/projects/peosa-phone.jpg",
+    study: {
+      location: "Benin City, Nigeria", builtWith: ["Shopify"],
+      goal: "Help shoppers find the right product, or pick a ready-made set.",
+      features: ["Bundles first", "Shop by category", "WhatsApp help", "Skincare guides"],
+    },
+  },
+  {
+    slug: "bloomview", title: "BloomView Living Support", kind: "Supported living", category: "websites",
+    description: "Supported living for adults across Kent.",
+    link: "https://bloomviewlsltd.co.uk/", image: "/images/projects/bloomview.jpg", phone: "/images/projects/bloomview-phone.jpg",
+    study: {
+      location: "Kent, UK", builtWith: ["React"],
+      goal: "Be clear and warm for families and care professionals alike.",
+      features: ["Services in plain words", "Free call booking", "FAQ page", "Soft, friendly look"],
+    },
+  },
+  {
+    slug: "theprofixr", title: "TheProfixr", kind: "Tech brand", category: "websites",
+    description: "Branding, websites and apps for growing businesses.",
+    link: "https://theprofixr.com/", image: "/images/projects/theprofixr.jpg", phone: "/images/projects/theprofixr-phone.jpg",
+    study: {
+      location: "Online", builtWith: ["Next.js"],
+      goal: "Explain a wide range of services simply, and show real work.",
+      features: ["Services in three groups", "Free business scan", "Client case studies", "Articles"],
+    },
+  },
 ];
 
 /* Client reviews, shown as chat messages in the "Reviews" section. Only real reviews from real clients, in their own words.
