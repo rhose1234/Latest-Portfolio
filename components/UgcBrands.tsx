@@ -33,7 +33,7 @@ export default function UgcBrands() {
         {/* Phones: one row that scrolls sideways, full-bleed past the page gutter. Tablet and up: a grid. */}
         <ul
           ref={row}
-          className="scrollbar-hide -mx-7 mt-10 flex snap-x snap-mandatory scroll-px-7 gap-x-4 overflow-x-auto px-7 pb-8 md:mx-0 md:mt-14 md:grid md:grid-cols-2 md:gap-x-6 md:gap-y-8 md:overflow-visible md:px-0 md:pb-0 lg:grid-cols-4"
+          className="scrollbar-hide -mx-7 mt-10 flex snap-x snap-mandatory scroll-px-7 gap-x-4 overflow-x-auto px-7 pb-8 md:mx-0 md:mt-14 md:grid md:grid-cols-2 md:gap-x-6 md:gap-y-8 md:overflow-visible md:px-0 md:pb-0 lg:grid-cols-5 lg:gap-x-4 xl:gap-x-5"
         >
           {UGC_BRANDS.map((brand, i) => {
             const tone = `${TONES[i % TONES.length]} ${PAPER}`;
